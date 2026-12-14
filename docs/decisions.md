@@ -464,17 +464,17 @@ Actions focused menus include view switch **Columns / Board / Calendar**. Produc
 - C — Hide Board/Calendar menu items until designed
 
 ### Decision
-**A + product note.** Keep the view switcher and Columns table. Board/Calendar stay minimal placeholders. Do not implement Kanban or calendar layouts until kit frames land. Intended behavior when designed: Board columns = action statuses; Calendar items scheduled from due date.
+**Superseded (frames landed).** Implement Board + Calendar from client Actions frames in the design file (`22226:237111`, `22236:241017`, `22242:267263`, `22242:268042`). URL: `?view=board|calendar` and `?cal=month|week|day` (week default). Prototype today = Mon 14 Dec 2026; week starts Monday. Details sheet shared with Columns. DnD / empty-slot create / multi-day bars remain static until specified.
 
 ### Reason
-Avoid inventing layout/interaction not yet in Figma (AGENTS source-of-truth). Menu parity from the focused frame remains.
+Avoid inventing layout/interaction not yet in Figma (AGENTS source-of-truth). Menu parity from the focused frame remains. Frames are now available for implementation.
 
 ### Impact
-- Prototype: `ActionViewMode` menu; non-Columns → placeholder only
-- Implementation of Board/Calendar blocked on new Figma frames
+- Prototype: Board kanban + Calendar Month/Week/Day; Columns table unchanged
+- Storybook: Prototype/Actions Views
 
 ### Revisit when
-Board and Calendar frames are ready for implementation.
+Drag-and-drop, empty-slot create, or multi-day event bars are designed.
 
 ## D018 — Bulk footer Download menu stubs
 

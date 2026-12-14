@@ -60,6 +60,17 @@ export type ActionSortField =
 
 export type ActionViewMode = 'columns' | 'board' | 'calendar'
 
+export type ActionCalendarMode = 'month' | 'week' | 'day'
+
+export const ACTION_CALENDAR_LABEL: Record<ActionCalendarMode, string> = {
+  month: 'Month',
+  week: 'Week',
+  day: 'Day',
+}
+
+/** Prototype “today” aligned with Calendar Figma frames (Mon 14 Dec 2026). */
+export const ACTIONS_CALENDAR_TODAY = new Date(2026, 11, 14, 11, 45, 0)
+
 export const ACTION_SORT_LABEL: Record<ActionSortField, string> = {
   modifiedAt: 'Modified date',
   createdAt: 'Creation date',
@@ -171,7 +182,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Pull goals from the last quarter and flag gaps.',
     status: 'in_progress',
     priority: 'low',
-    dueAt: '2026-12-02T02:10:00',
+    dueAt: '2026-12-14T10:30:00',
     createdAt: '2026-11-20T10:00:00',
     modifiedAt: '2026-12-09T14:20:00',
     creator: people.alex,
@@ -246,7 +257,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Coordinate launch checklist and owners.',
     status: 'in_progress',
     priority: 'medium',
-    dueAt: '2026-11-16T00:00:00',
+    dueAt: '2026-12-18T09:30:00',
     createdAt: '2026-11-01T12:00:00',
     modifiedAt: '2026-12-08T11:15:00',
     creator: people.riley,
@@ -286,7 +297,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Close the open escalation with a written summary.',
     status: 'complete',
     priority: 'low',
-    dueAt: '2026-11-12T19:37:00',
+    dueAt: '2026-12-15T14:00:00',
     createdAt: '2026-11-05T15:00:00',
     modifiedAt: '2026-11-13T10:30:00',
     creator: people.quinn,
@@ -301,7 +312,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Align next-sprint priorities with the team.',
     status: 'todo',
     priority: 'medium',
-    dueAt: '2026-12-03T09:28:00',
+    dueAt: '2026-12-14T08:00:00',
     createdAt: '2026-11-22T11:00:00',
     modifiedAt: '2026-12-07T16:45:00',
     creator: people.alex,
@@ -326,7 +337,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Negotiate renewal terms before expiry.',
     status: 'todo',
     priority: 'high',
-    dueAt: '2026-11-24T03:21:00',
+    dueAt: '2026-12-17T10:00:00',
     createdAt: '2026-11-10T09:30:00',
     modifiedAt: '2026-12-06T12:00:00',
     creator: people.morgan,
@@ -351,7 +362,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Assemble materials for the team review.',
     status: 'complete',
     priority: 'low',
-    dueAt: '2026-11-11T07:45:00',
+    dueAt: '2026-12-19T10:30:00',
     createdAt: '2026-10-30T14:00:00',
     modifiedAt: '2026-11-11T18:20:00',
     creator: people.sam,
@@ -366,7 +377,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Document top risks and owners.',
     status: 'cant_do',
     priority: 'low',
-    dueAt: '2026-11-13T03:39:00',
+    dueAt: '2026-12-14T09:00:00',
     createdAt: '2026-11-02T16:00:00',
     modifiedAt: '2026-11-14T09:10:00',
     creator: people.taylor,
@@ -406,7 +417,7 @@ export const ACTION_ROWS: ActionRow[] = [
     description: 'Book reviewers and circulate the agenda.',
     status: 'in_progress',
     priority: 'high',
-    dueAt: '2026-12-12T15:00:00',
+    dueAt: '2026-12-16T11:00:00',
     createdAt: '2026-12-02T13:00:00',
     modifiedAt: '2026-12-09T13:00:00',
     creator: people.daniel,

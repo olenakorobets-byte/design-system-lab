@@ -70,6 +70,7 @@ import {
   CURRENT_ASSIGNEE_ID,
   PRIORITY_SORT_ORDER,
   type ActionAssignee,
+  type ActionCalendarMode,
   type ActionFilterField,
   type ActionPriority,
   type ActionRow,
@@ -77,10 +78,16 @@ import {
   type ActionStatus,
   type ActionViewMode,
 } from '../data/actions'
+import {
+  readActionsViewFromLocation,
+  writeActionsViewToLocation,
+} from '../lib/actions-view-url'
 import { ActionCreateSheet } from './ActionCreateSheet'
 import { ActionDetailsFullscreen } from './ActionDetailsFullscreen'
 import { ActionDetailsSheet } from './ActionDetailsSheet'
+import { ActionsBoard } from './ActionsBoard'
 import { ActionsBulkFooter } from './ActionsBulkFooter'
+import { ActionsCalendar } from './ActionsCalendar'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
 import { AiAnalyzePanel } from './AiAnalyzePanel'
@@ -230,11 +237,21 @@ export function ActionsDataTable({
   data = ACTION_ROWS,
   createOpen: createOpenProp,
   onCreateOpenChange,
+  initialView,
+  initialCal,
+  initialDetailsOpen,
+  initialActionId,
 }: {
   data?: ActionRow[]
   createOpen?: boolean
   onCreateOpenChange?: (open: boolean) => void
+  /** Storybook / tests — skip reading the URL when set */
+  initialView?: ActionViewMode
+  initialCal?: ActionCalendarMode
+  initialDetailsOpen?: boolean
+  initialActionId?: string | null
 }) {
+  const fromUrl = readActionsViewFromLocation()
   const [rows, setRows] = React.useState<ActionRow[]>(data)
   const [sortField, setSortField] =
     React.useState<ActionSortField>('modifiedAt')
@@ -242,7 +259,12 @@ export function ActionsDataTable({
   const [sorting, setSorting] = React.useState<SortingState>([
     { id: 'modifiedAt', desc: true },
   ])
-  const [viewMode, setViewMode] = React.useState<ActionViewMode>('columns')
+  const [viewMode, setViewMode] = React.useState<ActionViewMode>(
+    initialView ?? fromUrl.view,
+  )
+  const [calMode, setCalMode] = React.useState<ActionCalendarMode>(
+    initialCal ?? fromUrl.cal,
+  )
   const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
   const [globalFilter, setGlobalFilter] = React.useState('')
   const [hideCompleted, setHideCompleted] = React.useState(false)
@@ -252,10 +274,12 @@ export function ActionsDataTable({
   const [appliedFilters, setAppliedFilters] = React.useState<AppliedFilter[]>(
     [],
   )
-  const [detailsOpen, setDetailsOpen] = React.useState(false)
+  const [detailsOpen, setDetailsOpen] = React.useState(
+    Boolean(initialDetailsOpen),
+  )
   const [aiAnalyzeOpen, setAiAnalyzeOpen] = React.useState(false)
   const [activeActionId, setActiveActionId] = React.useState<string | null>(
-    null,
+    initialActionId ?? null,
   )
   const [createOpenInternal, setCreateOpenInternal] = React.useState(false)
 
@@ -265,6 +289,37 @@ export function ActionsDataTable({
   React.useEffect(() => {
     setRows(data)
   }, [data])
+
+  React.useEffect(() => {
+    if (initialView !== undefined) return
+    const onPop = () => {
+      const next = readActionsViewFromLocation()
+      setViewMode(next.view)
+      setCalMode(next.cal)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [initialView])
+
+  const setViewModeAndUrl = React.useCallback(
+    (mode: ActionViewMode) => {
+      setViewMode(mode)
+      if (initialView === undefined) {
+        writeActionsViewToLocation(mode, calMode)
+      }
+    },
+    [calMode, initialView],
+  )
+
+  const setCalModeAndUrl = React.useCallback(
+    (mode: ActionCalendarMode) => {
+      setCalMode(mode)
+      if (initialView === undefined) {
+        writeActionsViewToLocation('calendar', mode)
+      }
+    },
+    [initialView],
+  )
 
   const activeAction =
     rows.find((row) => row.id === activeActionId) ?? null
@@ -445,7 +500,12 @@ export function ActionsDataTable({
 
   return (
     <div className="flex flex-col gap-0 pb-20">
-      <div className="flex flex-col gap-3 border-b border-border py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+      <div
+        className={cn(
+          'flex flex-col gap-3 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between',
+          viewMode === 'columns' && 'border-b border-border',
+        )}
+      >
         <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full sm:max-w-[220px]">
             <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -634,93 +694,114 @@ export function ActionsDataTable({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <Checkbox
-            checked={
-              table.getIsAllPageRowsSelected() ||
-              (table.getIsSomePageRowsSelected() && 'indeterminate')
-            }
-            onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-            aria-label="Select all rows"
-          />
-          <span className="text-sm text-muted-foreground">Select:</span>
-          <Select
-            value={String(pageSize)}
-            onValueChange={(v) => setPageSize(Number(v))}
-          >
-            <SelectTrigger size="sm" className="w-[72px]" aria-label="Rows per page">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="25">25</SelectItem>
-              <SelectItem value="50">50</SelectItem>
-              <SelectItem value="100">100</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-0">
+      {viewMode !== 'calendar' ? (
+        <div
+          className={cn(
+            'flex flex-col gap-3 py-3 sm:flex-row sm:items-center',
+            viewMode === 'columns' ? 'sm:justify-between' : 'sm:justify-end',
+          )}
+        >
+          {viewMode === 'columns' ? (
+            <div className="flex items-center gap-2">
+              <Checkbox
+                checked={
+                  table.getIsAllPageRowsSelected() ||
+                  (table.getIsSomePageRowsSelected() && 'indeterminate')
+                }
+                onCheckedChange={(value) =>
+                  table.toggleAllPageRowsSelected(!!value)
+                }
+                aria-label="Select all rows"
+              />
+              <span className="text-sm text-muted-foreground">Select:</span>
+              <Select
+                value={String(pageSize)}
+                onValueChange={(v) => setPageSize(Number(v))}
+              >
+                <SelectTrigger
+                  size="sm"
+                  className="w-[72px]"
+                  aria-label="Rows per page"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="25">25</SelectItem>
+                  <SelectItem value="50">50</SelectItem>
+                  <SelectItem value="100">100</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-0">
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="rounded-r-none border-r-0"
+                  >
+                    {ACTION_SORT_LABEL[sortField]}
+                    <ChevronDown />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-[150px]">
+                  {(Object.keys(ACTION_SORT_LABEL) as ActionSortField[]).map(
+                    (field) => (
+                      <DropdownMenuItem
+                        key={field}
+                        className={cn(sortField === field && 'bg-accent')}
+                        onSelect={() => applySort(field, sortDesc)}
+                      >
+                        {ACTION_SORT_LABEL[field]}
+                      </DropdownMenuItem>
+                    ),
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                className="rounded-l-none"
+                aria-label={
+                  sortDesc
+                    ? 'Sort descending, click for ascending'
+                    : 'Sort ascending, click for descending'
+                }
+                onClick={() => applySort(sortField, !sortDesc)}
+              >
+                <ArrowDownWideNarrow
+                  className={cn('size-4', !sortDesc && 'rotate-180')}
+                />
+              </Button>
+            </div>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="outline" className="rounded-r-none border-r-0">
-                  {ACTION_SORT_LABEL[sortField]}
+                <Button type="button" variant="outline">
+                  <ViewModeIcon mode={viewMode} />
+                  {ACTION_VIEW_LABEL[viewMode]}
                   <ChevronDown />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[150px]">
-                {(Object.keys(ACTION_SORT_LABEL) as ActionSortField[]).map(
-                  (field) => (
+              <DropdownMenuContent align="end" className="w-[121px]">
+                {(Object.keys(ACTION_VIEW_LABEL) as ActionViewMode[]).map(
+                  (mode) => (
                     <DropdownMenuItem
-                      key={field}
-                      className={cn(sortField === field && 'bg-accent')}
-                      onSelect={() => applySort(field, sortDesc)}
+                      key={mode}
+                      className={cn(viewMode === mode && 'bg-accent')}
+                      onSelect={() => setViewModeAndUrl(mode)}
                     >
-                      {ACTION_SORT_LABEL[field]}
+                      {ACTION_VIEW_LABEL[mode]}
                     </DropdownMenuItem>
                   ),
                 )}
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              className="rounded-l-none"
-              aria-label={
-                sortDesc ? 'Sort descending, click for ascending' : 'Sort ascending, click for descending'
-              }
-              onClick={() => applySort(sortField, !sortDesc)}
-            >
-              <ArrowDownWideNarrow
-                className={cn('size-4', !sortDesc && 'rotate-180')}
-              />
-            </Button>
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline">
-                <ViewModeIcon mode={viewMode} />
-                {ACTION_VIEW_LABEL[viewMode]}
-                <ChevronDown />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[121px]">
-              {(Object.keys(ACTION_VIEW_LABEL) as ActionViewMode[]).map(
-                (mode) => (
-                  <DropdownMenuItem
-                    key={mode}
-                    className={cn(viewMode === mode && 'bg-accent')}
-                    onSelect={() => setViewMode(mode)}
-                  >
-                    {ACTION_VIEW_LABEL[mode]}
-                  </DropdownMenuItem>
-                ),
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
-      </div>
+      ) : null}
 
       {viewMode === 'columns' ? (
         <div className="overflow-hidden rounded-md border border-border">
@@ -795,19 +876,44 @@ export function ActionsDataTable({
             </TableBody>
           </Table>
         </div>
-      ) : (
-        <div
-          className="flex min-h-[320px] flex-col items-center justify-center gap-1 rounded-md border border-border px-6 text-center"
-          role="status"
-        >
-          <p className="text-sm font-medium text-foreground">
-            {ACTION_VIEW_LABEL[viewMode]}
-          </p>
-          <p className="text-sm text-muted-foreground">
-            View layout pending design frames (D017).
-          </p>
-        </div>
-      )}
+      ) : null}
+
+      {viewMode === 'board' ? (
+        <ActionsBoard rows={filteredData} onOpenAction={openDetails} />
+      ) : null}
+
+      {viewMode === 'calendar' ? (
+        <ActionsCalendar
+          rows={filteredData}
+          calMode={calMode}
+          onCalModeChange={setCalModeAndUrl}
+          onOpenAction={openDetails}
+          viewSwitcher={
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="outline">
+                  <ViewModeIcon mode={viewMode} />
+                  {ACTION_VIEW_LABEL[viewMode]}
+                  <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-[121px]">
+                {(Object.keys(ACTION_VIEW_LABEL) as ActionViewMode[]).map(
+                  (mode) => (
+                    <DropdownMenuItem
+                      key={mode}
+                      className={cn(viewMode === mode && 'bg-accent')}
+                      onSelect={() => setViewModeAndUrl(mode)}
+                    >
+                      {ACTION_VIEW_LABEL[mode]}
+                    </DropdownMenuItem>
+                  ),
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          }
+        />
+      ) : null}
 
       <ActionsBulkFooter
         selectedCount={selectedCount}

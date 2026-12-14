@@ -205,7 +205,7 @@ export function ActionDetailsSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="flex w-full flex-col gap-0 p-0 sm:max-w-sm"
+        className="z-[60] flex w-full flex-col gap-0 bg-background p-0 sm:max-w-sm"
       >
         <SheetHeader className="space-y-0 px-6 pt-6 pb-3">
           <SheetTitle className="pr-8 text-base font-semibold leading-7">
