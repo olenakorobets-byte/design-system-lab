@@ -3,14 +3,21 @@
 import * as React from 'react'
 import { createPortal } from 'react-dom'
 import {
+  ArrowRight,
+  CircleCheckBig,
+  ClipboardList,
   Copy,
   Lightbulb,
+  Lock,
   Maximize2,
   Menu,
+  MessageCircleQuestion,
   Mic,
   Minimize2,
+  Pin,
   Plus,
   SendHorizontal,
+  ShieldCheck,
   SquarePen,
   ThumbsDown,
   ThumbsUp,
@@ -385,8 +392,8 @@ export function AiAnalyzePanel({
         embedded
           ? 'absolute top-4 right-4 z-50 rounded-xl'
           : mdUp
-            ? 'fixed z-[60] rounded-xl'
-            : 'fixed z-[60] w-full max-w-none rounded-none border-x-0',
+            ? 'fixed z-[70] rounded-xl'
+            : 'fixed z-[70] w-full max-w-none rounded-none border-x-0',
         className,
       )}
       style={desktopStyle}
@@ -477,7 +484,12 @@ export function AiAnalyzePanel({
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+      <div
+        className={cn(
+          'min-h-0 flex-1 overflow-y-auto px-4 py-4',
+          activeScreen === 'new-chat' && 'flex flex-col',
+        )}
+      >
         {activeScreen === 'recent' ? (
           <RecentChatsView
             tab={historyTab}
@@ -674,40 +686,91 @@ function ChatGroup({
   )
 }
 
+const NEW_CHAT_BADGE_ICONS = {
+  lock: Lock,
+  shield: ShieldCheck,
+  check: CircleCheckBig,
+} as const
+
+const NEW_CHAT_PROMPT_ICONS = {
+  pin: Pin,
+  clipboard: ClipboardList,
+  question: MessageCircleQuestion,
+} as const
+
 function NewChatView({ onPrompt }: { onPrompt: (prompt: string) => void }) {
   return (
-    <div className="flex flex-col items-stretch gap-6 pt-4">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <AiAssistantIcon className="size-10" />
-        <h2 className="text-base font-semibold">{AI_NEW_CHAT.heading}</h2>
-        <div className="flex flex-wrap justify-center gap-2">
-          {AI_NEW_CHAT.badges.map((b) => (
-            <Badge key={b} variant="secondary" className="font-normal">
-              {b}
-            </Badge>
-          ))}
+    <div className="flex h-full min-h-0 flex-1 flex-col justify-between gap-3">
+      <div className="flex flex-col items-center gap-3 pt-2 text-center">
+        <AiAssistantIcon className="size-10" title={AI_PANEL_TITLE} />
+        <h2 className="text-lg font-semibold leading-7 text-foreground">
+          {AI_NEW_CHAT.heading}
+        </h2>
+        <div className="flex flex-col items-center gap-2">
+          {AI_NEW_CHAT.badges.map((badge) => {
+            const Icon = NEW_CHAT_BADGE_ICONS[badge.icon]
+            return (
+              <Badge
+                key={badge.id}
+                className="gap-1 border-transparent bg-status-complete-foreground px-2 py-0.5 text-xs font-semibold text-status-complete-text"
+              >
+                <Icon className="size-3" aria-hidden />
+                {badge.label}
+              </Badge>
+            )
+          })}
         </div>
       </div>
-      <ul className="space-y-2">
-        {AI_NEW_CHAT.prompts.map((p) => (
-          <li key={p}>
-            <button
-              type="button"
-              onClick={() => onPrompt(p)}
-              className="w-full rounded-lg border border-border bg-secondary/60 px-3 py-2.5 text-left text-sm hover:bg-secondary"
-            >
-              {p}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button
-        type="button"
-        className="flex w-full items-center justify-between rounded-full border border-border px-4 py-2 text-sm text-muted-foreground"
-      >
-        {AI_NEW_CHAT.connect}
-        <span aria-hidden>→</span>
-      </button>
+
+      <div className="flex flex-col gap-4 pb-1">
+        <ul className="space-y-2">
+          {AI_NEW_CHAT.prompts.map((prompt) => {
+            const Icon = NEW_CHAT_PROMPT_ICONS[prompt.icon]
+            return (
+              <li key={prompt.id}>
+                <button
+                  type="button"
+                  onClick={() => onPrompt(prompt.label)}
+                  className="flex w-full items-center gap-2 text-left text-sm font-medium leading-5 text-foreground hover:opacity-80"
+                >
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-xs bg-status-inprogress-foreground text-status-inprogress-text">
+                    <Icon className="size-3" aria-hidden />
+                  </span>
+                  {prompt.label}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+
+        <button
+          type="button"
+          className="flex w-full items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2.5 text-left"
+          aria-label={AI_NEW_CHAT.connect}
+        >
+          <span className="min-w-0 truncate text-xs text-muted-foreground">
+            {AI_NEW_CHAT.connect}
+          </span>
+          <span className="flex shrink-0 items-center gap-1">
+            <span className="flex -space-x-2" aria-hidden>
+              {AI_NEW_CHAT.tools.map((tool) => (
+                <span
+                  key={tool.id}
+                  className={cn(
+                    'flex size-8 items-center justify-center rounded-full border-2 border-background text-[10px] font-semibold',
+                    tool.tone,
+                  )}
+                >
+                  {tool.label}
+                </span>
+              ))}
+            </span>
+            <span className="inline-flex size-8 items-center justify-center rounded-md text-foreground">
+              <ArrowRight className="size-4" aria-hidden />
+            </span>
+          </span>
+        </button>
+      </div>
     </div>
   )
 }

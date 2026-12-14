@@ -193,7 +193,7 @@ export function ActionDetailsFullscreen({
         'flex flex-col bg-background',
         embedded
           ? 'absolute inset-0 z-40'
-          : 'pointer-events-auto fixed inset-0 z-[55]',
+          : 'pointer-events-auto fixed inset-0 z-[65] isolate',
       )}
       data-action-details-fullscreen=""
     >

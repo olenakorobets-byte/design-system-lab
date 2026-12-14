@@ -40,16 +40,47 @@ export const AI_ARTIFACTS_EMPTY = 'No artifacts yet'
 export const AI_NEW_CHAT = {
   heading: 'What would you like to do?',
   badges: [
-    'Only you can access this chat',
-    'Your organization data is private',
-    'Available to your organization',
+    {
+      id: 'access',
+      label: 'Only you can access this chat',
+      icon: 'lock',
+    },
+    {
+      id: 'private',
+      label: 'Your organization data is private',
+      icon: 'shield',
+    },
+    {
+      id: 'available',
+      label: 'Available to your organization',
+      icon: 'check',
+    },
   ],
   prompts: [
-    'What needs my attention?',
-    'Summarize my last inspection',
-    'How do I report an inspection?',
+    {
+      id: 'attention',
+      label: 'What needs my attention?',
+      icon: 'pin',
+    },
+    {
+      id: 'summarize',
+      label: 'Summarize my last inspection',
+      icon: 'clipboard',
+    },
+    {
+      id: 'report',
+      label: 'How do I report an inspection?',
+      icon: 'question',
+    },
   ],
-  connect: 'Connect to your business ...',
+  connect: 'Connect to your business tools',
+  /** Prototype stubs until brand marks are exported from Figma. */
+  tools: [
+    { id: 'outlook', label: 'O', tone: 'bg-secondary text-secondary-foreground' },
+    { id: 'teams', label: 'T', tone: 'bg-primary text-primary-foreground' },
+    { id: 'notion', label: 'N', tone: 'bg-foreground text-background' },
+    { id: 'slack', label: 'S', tone: 'bg-accent text-accent-foreground' },
+  ],
 } as const
 
 export type AiRecentChat = {
