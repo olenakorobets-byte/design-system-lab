@@ -7,8 +7,9 @@ Cursor-specific working behavior lives in `.cursor/rules/` — do not duplicate 
 ## Project
 
 - Repository: https://github.com/olenakorin-ui/design-system-lab
-- Figma: https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2
-- Stack: Figma MCP, GitHub, React, TypeScript, Tailwind CSS, shadcn/ui, Storybook, Cursor (later Vercel)
+- Live Prototype Lab: https://design-system-lab-one.vercel.app
+- Figma SoT: **the shadcn kit** (orange Theme brand; TailwindCSS → Theme → Mode). Inspect via Desktop Bridge — do not commit client/product file display names in public docs.
+- Stack: Figma Desktop Bridge / Console MCP, GitHub, React, TypeScript, Tailwind CSS, shadcn/ui, Storybook, Cursor, Vercel
 
 ## Role split
 
@@ -34,7 +35,7 @@ Storybook
 Product prototypes
 ```
 
-- Figma Design System V2 is the starting design reference during migration.
+- The shadcn kit is the design-token source of truth for Theme/Mode (see D012; orange primary).
 - Inspect Figma (variables, collections, modes, aliases, scopes, styles, conventions) before changing it or the token architecture.
 - Produce a gap report before changing token architecture.
 - Preserve Figma naming unless a documented decision says otherwise.
@@ -42,6 +43,7 @@ Product prototypes
 - Do not invent component behavior that is not in the design system or UX spec.
 - After migration parity is validated, **GitHub is the durable versioned source layer**.
 - When Figma and code disagree, report the discrepancy before choosing a winner.
+- Prefer shadcn kit components only for new UI; do not invent non-kit component APIs.
 
 Canonical token files: `tokens/{primitive,theme,semantic,custom}/**/*.tokens.json` plus `tokens/mappings/`. Keep generated CSS (`src/styles/tokens.css`) synchronized via `scripts/migrate-tokens.py`.
 
@@ -83,6 +85,14 @@ Use small, understandable commits. Do not mix unrelated refactors into feature c
 ## Documentation
 
 Update docs when changing token architecture, component APIs, naming, source-of-truth rules, or Figma/code mappings. Architectural decisions belong in `docs/decisions.md`. Do not rely only on chat history.
+
+### Design system audits
+
+Audits use the Cursor adaptation of design-system-ops. See `docs/ds-ops/README.md` and `.cursor/rules/ds-ops-audit.mdc`. Audits are read-only and write reports to `docs/audits/` only. Figma is the token source of truth. Do not write to Figma without explicit approval. Do not put client or product names from past projects in public files.
+
+### AI component context
+
+Prefer `.ai/metadata/manifest.json` (and per-component `*.metadata.json`) for machine-readable props, tokens, stories, and description paths. Prefer `docs/components/<name>.md` for six-section PURPOSE/PROPS/ANTI-PATTERNS/COMPOSITION/ACCESSIBILITY/EXAMPLES prose.
 
 ## Principle
 

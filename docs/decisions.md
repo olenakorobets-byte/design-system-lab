@@ -65,7 +65,7 @@ Component accessibility QA indicates stronger or weaker boundaries are needed.
 ## D003 — Import Design System V2 Figma tokens as v0.3 source
 
 ### Context
-The lab v0.2 palette (cool-neutral + indigo/violet) was a placeholder direction. The working Figma file [Design System V2](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=580-9181) already contains a complete shadcn/ui variable set.
+The lab v0.2 palette (cool-neutral + indigo/violet) was a placeholder direction. The working Figma file **Design System V2 (historical)** already contained a complete shadcn/ui variable set (imported as v0.3).
 
 ### Options considered
 - Keep v0.2 lab values and only document Figma separately
@@ -293,4 +293,197 @@ A/B plugin exports proved source semantic and repository canonical determinism (
 
 ### Revisit when
 Opening Schema v1.1 (new entity types, preview layer, or stricter mapping-collision policy).
+
+---
+
+## D011 — Cursor adaptation of design-system-ops
+
+### Context
+design-system-ops is documented for Claude Code and Cowork. This lab works in Cursor.
+
+### Options considered
+- A — Install in Claude Code or Cowork
+- B — Vendor the relevant skills into this repo
+- C — Keep a pinned reference clone outside the repo plus a thin adapter rule
+
+### Decision
+**C.** Pinned to `f1678981b69bb0a55d1003f494fff37e95ff6e74` (2.0.0).
+
+### Reason
+Nothing to keep in sync inside a public repo, no copied files, and the skills' relative paths keep working because the clone's layout is intact.
+
+### Impact
+`.cursor/rules/ds-ops-audit.mdc`, `docs/ds-ops/README.md`, `.ds-ops-config.yml`, audit reports in `docs/audits/`.
+
+### Revisit when
+The pack changes materially, Cursor gains native support, or the clone cannot be read from Cursor.
+
+---
+
+## D012 — Orange shadcn kit wins for Theme brand aliases
+
+### Context
+D003/D004 locked production Theme brand aliases to the prior Design System V2 blue/neutral shadcn defaults (`primary-light` → `blue/600`, dark `primary` → `neutral/200`, dark `sidebar-primary` / `chart-1` → `blue/700`). The working visual system is now the orange **shadcn kit** (Desktop Bridge). Live re-read confirmed Theme aliases:
+
+| Theme token | Alias | Resolved |
+|---|---|---|
+| `colors/primary-light` | `orange/600` | `#EA580C` |
+| `colors/primary-dark` | `orange/600` | `#EA580C` |
+| `colors/sidebar-primary-dark` | `orange/600` | `#EA580C` |
+| `colors/chart-1-light` | `orange/600` | `#EA580C` |
+| `colors/chart-1-dark` | `orange/600` | `#EA580C` |
+
+Ring, sidebar-ring, and other neutrals are unchanged in the kit.
+
+### Options considered
+- Keep D004 blue/neutral Theme knobs and treat orange as a product override only
+- Adopt the orange kit Theme aliases as the lab SoT; leave non-orange kit values untouched
+- Invent additional orange remaps (ring, sidebar-primary light, remaining charts) beyond Figma
+
+### Decision
+**Orange shadcn kit wins** for Theme brand paths above. Update curated `tokens/theme/color.tokens.json` and regenerate `src/styles/tokens.css`. Do not invent remaps the kit did not change. D004 Decision1=A (blue/neutral wins) is superseded for brand/primary Theme aliases; architecture Decisions 2–4 (no lab-only status, normalize + mappings, three-tier) remain in force. Do not commit client or Figma file display names in public repo docs — refer to **the shadcn kit**.
+
+### Reason
+Figma Mode/Theme is the visual contract. Parity requires matching the kit’s orange primary (light + dark), dark sidebar-primary, and chart-1 without inventing extras.
+
+### Impact
+- `primary-light`, `primary-dark`, `sidebar-primary-dark`, `chart-1-dark` → `{primitive.color.orange.600}`
+- CSS Theme knobs resolve to `#ea580c`; Mode semantic `--primary` / `--sidebar-primary` / `--chart-1` follow
+- AGENTS.md SoT points at the shadcn kit; Geist must be loaded in app/Storybook
+- Full raw re-export of the kit into `tokens/_raw/` remains a follow-up (regen CSS from curated JSON for this change)
+
+### Revisit when
+The kit changes Theme brand aliases again; or a product brand collection replaces the shared shadcn kit Theme knobs.
+
+---
+
+## D013 — sidebar-accent-light → orange/100
+
+### Context
+Live Theme re-read of the shadcn kit (Desktop Bridge) showed `colors/sidebar-accent-light` aliases `orange/100` (`#FFEDD5`). The curated repo still had `neutral/100` (`#F5F5F5`) from the prior blue/neutral import. Mode `base/sidebar-accent` Light follows this Theme knob (active nav highlight).
+
+### Options considered
+- Keep neutral sidebar accent and treat orange accent as product-only
+- Align Theme `sidebar-accent-light` to kit `orange/100`
+- Invent additional sidebar accent remaps beyond Figma
+
+### Decision
+Update `theme.color.sidebar-accent-light` → `{primitive.color.orange.100}` and regenerate `src/styles/tokens.css`. Do not invent further remaps.
+
+### Reason
+Figma Theme is SoT for Mode surfaces; active sidebar item uses `sidebar-accent` in light.
+
+### Impact
+- Light Mode `--sidebar-accent` resolves to `#ffedd5`
+- Dark `sidebar-accent` unchanged (`neutral/800`)
+
+### Revisit when
+The kit changes `colors/sidebar-accent-*` again.
+
+---
+
+## D014 — Mode Dark `primary-foreground` follows `primary-foreground-light`
+
+### Context
+Live Mode re-read of the shadcn kit (Desktop Bridge) showed `base/primary-foreground` in Dark aliases `colors/primary-foreground-light` (`neutral/50`, `#FAFAFA`), not `colors/primary-foreground-dark` (`neutral/900`). Theme still keeps both knobs; Dark Mode points at the light Theme knob so primary actions on orange keep light text. The curated repo had semantic dark `primary-foreground` → `primary-foreground-dark` (`#171717`).
+
+### Options considered
+- Keep Theme-dark alias and treat Mode wiring as a Figma quirk
+- Align semantic dark `primary-foreground` to `{theme.color.primary-foreground-light}` to match Mode
+- Change Theme `primary-foreground-dark` itself to neutral/50 (would invent vs Theme collection)
+
+### Decision
+Update semantic dark `primary-foreground` → `{theme.color.primary-foreground-light}` and hand-sync `.dark --primary-foreground` in `src/styles/tokens.css` to `var(--theme-primary-foreground-light)` (`#fafafa`). Leave Theme `primary-foreground-dark` unchanged. Do not invent remaps.
+
+### Reason
+Mode is SoT for semantic surfaces/controls; Dark Mode already aliases the light Theme knob.
+
+### Impact
+- Dark `--primary-foreground` resolves to `#fafafa`
+- Theme `primary-foreground-dark` remains `neutral/900` for any direct Theme consumers
+
+### Revisit when
+The kit changes Mode `base/primary-foreground` Dark alias.
+
+---
+
+## D015 — Kit Mode status + priority tokens
+
+### Context
+The Actions data table uses Status badges and Priority icons. Live Theme/Mode re-read of the shadcn kit showed Theme `colors/status-*` and Mode `base/status-*` (Mode names typo `foregraund`) for In progress / To do / Complete / Incomplete (“Can't do”). Priority component fills bind Tailwind primitives directly (High `red/600`, Medium `orange/400`, Low `blue/500`) with no Theme/Mode priority variables and no light/dark split. Curated repo had neither set (D004 blocked inventing status until Mode existed).
+
+### Options considered
+- A — Import kit status Theme+Mode tokens; add Mode `priority-*` aliased to the exact Priority fill primitives for light and dark
+- B — Approximate with existing Badge / destructive only
+- C — Prototype-local primitives without promoting Mode semantics
+
+### Decision
+**A.** Import status Theme knobs and Mode semantics (normalize `foregraund` → `foreground` in curated names). Add Theme + Mode `priority-high|medium|low` for light and dark, each aliasing the kit Priority fill primitive (same value both modes). Hand-sync `src/styles/tokens.css` and register Tailwind `@theme` colors. Do not invent remaps beyond kit-backed values.
+
+### Reason
+Mode now includes status; D004 revisit condition is met. Priority fills are explicit Tailwind bindings in the kit Priority component—Mode tokens document those exact aliases without inventing hues.
+
+### Impact
+- Semantic CSS: `--status-*-foreground`, `--status-*-text`, `--priority-high|medium|low`
+- Lab-only invents (`success`/`warning`/`info`) remain excluded; kit status replaces that need for Actions
+
+### Revisit when
+Kit adds distinct dark Priority fills or renames status Mode paths.
+
+## D016 — Priority icon strokes remapped to live kit bindings
+
+### Context
+Re-read of Actions home / Default list showed Priority component **icon strokes** no longer match D015’s fill snapshot: High → Mode `base/destructive` (red/600 light, red/400 dark), Medium → `orange/400`, Low → Mode `base/chart-2` (teal/600 light, emerald/500 dark). Hidden Priority text still referenced blue/500 for Low; visible UI is stroke-only (`Show text` = false).
+
+### Options considered
+- A — Update Theme `priority-*` knobs to the live stroke primitives (keep Mode `priority-*` API)
+- B — Drop `priority-*` and use `destructive` / `chart-2` / raw orange in components
+- C — Keep blue/500 Low from D015 despite stroke change
+
+### Decision
+**A.** Remap `priority-high` → red/600|red/400, `priority-low` → teal/600|emerald/500 (same resolved values as destructive / chart-2). Medium unchanged. Prototype Priority cell is icon-only with accessible name.
+
+### Reason
+Matches what the kit paints on the Actions table without inventing hues; preserves the `priority-*` semantic API from D015.
+
+### Impact
+- `tokens/theme/color.tokens.json`, migrate overlays, regenerated `tokens.css`
+- `ActionPriorityCell` icon-only
+
+### Revisit when
+Kit adds dedicated Mode `priority-*` variables or changes chart-2 / destructive aliases.
+
+## D017 — Actions Board / Calendar views wait on Figma
+
+### Context
+Actions focused menus include view switch **Columns / Board / Calendar**. Product intent: Board = Kanban with status columns; Calendar = actions placed by due date. Full Board/Calendar frames are still in progress on the design side.
+
+### Options considered
+- A — Ship placeholder empty states until frames exist
+- B — Invent Kanban/Calendar UI in code ahead of Figma
+- C — Hide Board/Calendar menu items until designed
+
+### Decision
+**Superseded (frames landed).** Implement Board + Calendar from client Actions frames in the design file (`22226:237111`, `22236:241017`, `22242:267263`, `22242:268042`). URL: `?view=board|calendar` and `?cal=month|week|day` (week default). Prototype today = Mon 14 Dec 2026; week starts Monday. Details sheet shared with Columns. DnD / empty-slot create / multi-day bars remain static until specified.
+
+### Reason
+Avoid inventing layout/interaction not yet in Figma (AGENTS source-of-truth). Menu parity from the focused frame remains. Frames are now available for implementation.
+
+### Impact
+- Prototype: Board kanban + Calendar Month/Week/Day; Columns table unchanged
+- Storybook: Prototype/Actions Views
+
+### Revisit when
+Drag-and-drop, empty-slot create, or multi-day event bars are designed.
+
+## D018 — Bulk footer Download menu stubs
+
+### Context
+Actions bulk footer (kit) includes a Download control with chevron. Export formats are not designed yet.
+
+### Decision
+**A.** Keep disabled CSV / PDF menu stubs until export formats are specified in Figma.
+
+### Revisit when
+Download / export formats and destinations are designed.
 

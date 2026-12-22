@@ -14,13 +14,32 @@ const meta = {
     variant: {
       control: 'select',
       options: ['default', 'secondary', 'destructive', 'outline', 'ghost', 'link'],
+      description:
+        'Visual weight and colour. default is primary; secondary supporting; destructive for irreversible actions; outline bordered; ghost tertiary; link text-style.',
     },
     size: {
       control: 'select',
       options: ['default', 'sm', 'lg', 'icon'],
+      description:
+        'Controls height and padding. icon is a square control for icon-only buttons (pair with aria-label).',
     },
-    disabled: { control: 'boolean' },
-    loading: { control: 'boolean' },
+    disabled: {
+      control: 'boolean',
+      description: 'Prevents interaction and applies reduced opacity.',
+    },
+    loading: {
+      control: 'boolean',
+      description:
+        'Shows a spinner, sets aria-busy, and disables interaction. Unsupported with asChild.',
+    },
+    asChild: {
+      control: 'boolean',
+      description:
+        'Render as Radix Slot onto a single child. Unsupported with loading — use a real button when loading.',
+    },
+    children: {
+      description: 'Button label and/or icons.',
+    },
   },
 } satisfies Meta<typeof Button>
 
@@ -107,6 +126,9 @@ export const IconOnly: Story = {
       </Button>
       <Button size="icon" aria-label="Add item" variant="ghost">
         <Plus />
+      </Button>
+      <Button size="icon-sm" aria-label="Add item" variant="ghost">
+        <Plus className="size-3" />
       </Button>
     </div>
   ),

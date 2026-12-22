@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.4.5",
   "architecture": "TailwindCSS \u2192 Theme \u2192 Mode",
   "decisions": {
     "Decision1": "A",
@@ -7,11 +7,14 @@
     "Decision3": "B",
     "Decision4": "A",
     "ringOffset": "A",
-    "customKeys": "A"
+    "customKeys": "A",
+    "brandTheme": "D012-orange-shadcn-kit",
+    "sidebarAccent": "D013-orange-100",
+    "primaryForegroundDark": "D014-mode-dark-uses-light-knob",
+    "statusAndPriority": "D015-kit-status-and-priority",
+    "priorityStrokes": "D016-priority-destructive-chart2"
   },
   "source": {
-    "fileKey": "ZllxQplWi5QJcNeUHeY8T3",
-    "source": "https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2",
     "extractedAt": "2026-09-22T10:50:30.250Z",
     "assembledFrom": "live Figma MCP read-only export (figma-export.live.json)",
     "textStyleCount": 309,
@@ -24,7 +27,8 @@
       "4": "A",
       "ringOffset": "A",
       "customKeys": "A"
-    }
+    },
+    "label": "Design System V2 (historical)"
   },
   "labOnlyRemoved": [
     "border-strong",
@@ -57,5 +61,6 @@
   "css": "src/styles/tokens.css",
   "generator": "scripts/migrate-tokens.py",
   "assembler": "scripts/assemble-live-export.py",
-  "liveExport": "tokens/_raw/figma-export.live.json"
+  "liveExport": "tokens/_raw/figma-export.live.json",
+  "activeFigmaSource": "the shadcn kit (Desktop Bridge; orange Theme brand)"
 }

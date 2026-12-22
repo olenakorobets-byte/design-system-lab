@@ -21,6 +21,11 @@ import {
   parseTrainingRoute,
   trainingPath,
 } from '@/prototypes/online-training/state/routes'
+import { AppShellPage } from '@/prototypes/app-shell/pages/AppShellPage'
+import {
+  APP_SHELL_BASE,
+  APP_SHELL_DEFAULT_PATH,
+} from '@/prototypes/app-shell/nav'
 
 import { PrototypeIndex, usePersistedTheme } from './PrototypeIndex'
 
@@ -93,6 +98,9 @@ export function PrototypeRouter() {
   const isAccessRequest = location.pathname === '/prototypes/access-request'
   const isUam = location.pathname === '/prototypes/user-access-management'
   const isTraining = isTrainingPath(location.pathname)
+  const isAppShell =
+    location.pathname === APP_SHELL_BASE ||
+    location.pathname.startsWith(`${APP_SHELL_BASE}/`)
 
   if (isHome) {
     return (
@@ -148,6 +156,16 @@ export function PrototypeRouter() {
           scenario={trainingScenario}
           onScenarioChange={(next) =>
             go(buildTrainingPath(location.pathname, next))
+          }
+          onNavigate={(path) => go(path)}
+          onBack={() => go('/')}
+        />
+      ) : isAppShell ? (
+        <AppShellPage
+          pathname={
+            location.pathname === APP_SHELL_BASE
+              ? APP_SHELL_DEFAULT_PATH
+              : location.pathname
           }
           onNavigate={(path) => go(path)}
           onBack={() => go('/')}

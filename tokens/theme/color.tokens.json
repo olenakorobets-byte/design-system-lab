@@ -6,7 +6,7 @@
   },
   "primary-light": {
     "$type": "color",
-    "$value": "{primitive.color.blue.600}"
+    "$value": "{primitive.color.orange.600}"
   },
   "foreground-light": {
     "$type": "color",
@@ -95,7 +95,7 @@
   },
   "chart-1-dark": {
     "$type": "color",
-    "$value": "{primitive.color.blue.700}"
+    "$value": "{primitive.color.orange.600}"
   },
   "chart-2-light": {
     "$type": "color",
@@ -131,7 +131,7 @@
   },
   "primary-dark": {
     "$type": "color",
-    "$value": "{primitive.color.neutral.200}"
+    "$value": "{primitive.color.orange.600}"
   },
   "accent-light": {
     "$type": "color",
@@ -220,7 +220,7 @@
   },
   "sidebar-primary-dark": {
     "$type": "color",
-    "$value": "{primitive.color.blue.700}"
+    "$value": "{primitive.color.orange.600}"
   },
   "sidebar-primary-foreground-light": {
     "$type": "color",
@@ -232,7 +232,7 @@
   },
   "sidebar-accent-light": {
     "$type": "color",
-    "$value": "{primitive.color.neutral.100}"
+    "$value": "{primitive.color.orange.100}"
   },
   "sidebar-accent-dark": {
     "$type": "color",
@@ -262,5 +262,93 @@
   "sidebar-ring-dark": {
     "$type": "color",
     "$value": "{primitive.color.neutral.600}"
+  },
+  "status-inprogress-foreground-light": {
+    "$type": "color",
+    "$value": "{primitive.color.violet.100}"
+  },
+  "status-inprogress-foreground-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.violet.400}"
+  },
+  "status-inprogress-text-light": {
+    "$type": "color",
+    "$value": "{primitive.color.violet.900}"
+  },
+  "status-inprogress-text-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.violet.50}"
+  },
+  "status-todo-foreground-light": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.100}"
+  },
+  "status-todo-foreground-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.400}"
+  },
+  "status-todo-text-light": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.700}"
+  },
+  "status-todo-text-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.50}"
+  },
+  "status-complete-foreground-light": {
+    "$type": "color",
+    "$value": "{primitive.color.green.100}"
+  },
+  "status-complete-foreground-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.green.600}"
+  },
+  "status-complete-text-light": {
+    "$type": "color",
+    "$value": "{primitive.color.green.800}"
+  },
+  "status-complete-text-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.green.50}"
+  },
+  "status-incomplete-foreground-light": {
+    "$type": "color",
+    "$value": "{primitive.color.red.100}"
+  },
+  "status-incomplete-foreground-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.red.500}"
+  },
+  "status-incomplete-text-light": {
+    "$type": "color",
+    "$value": "{primitive.color.red.600}"
+  },
+  "status-incomplete-text-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.red.50}"
+  },
+  "priority-high-light": {
+    "$type": "color",
+    "$value": "{primitive.color.red.600}"
+  },
+  "priority-high-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.red.400}"
+  },
+  "priority-medium-light": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.400}"
+  },
+  "priority-medium-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.orange.400}"
+  },
+  "priority-low-light": {
+    "$type": "color",
+    "$value": "{primitive.color.teal.600}"
+  },
+  "priority-low-dark": {
+    "$type": "color",
+    "$value": "{primitive.color.emerald.500}"
   }
 }

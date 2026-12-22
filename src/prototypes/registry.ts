@@ -27,6 +27,14 @@ export const prototypes: PrototypeMeta[] = [
     designSystemVersion: 'v0.2.0',
   },
   {
+    id: 'app-shell',
+    name: 'Prototype app shell',
+    description: 'App shell from the shadcn kit Master page — sidebar, top bar, placeholder pages.',
+    status: 'in-progress',
+    route: '/prototypes/app',
+    designSystemVersion: 'v0.4.3',
+  },
+  {
     id: 'online-training',
     name: 'Online Training Platform',
     description:
