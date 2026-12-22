@@ -11,6 +11,16 @@ import {
   parseUamScenario,
   type UamScenarioId,
 } from '@/prototypes/user-access-management/mocks/scenarios'
+import { OnlineTrainingPage } from '@/prototypes/online-training/pages/OnlineTrainingPage'
+import {
+  parseTrainingScenario,
+  type TrainingScenarioId,
+} from '@/prototypes/online-training/mocks/scenarios'
+import {
+  isTrainingPath,
+  parseTrainingRoute,
+  trainingPath,
+} from '@/prototypes/online-training/state/routes'
 
 import { PrototypeIndex, usePersistedTheme } from './PrototypeIndex'
 
@@ -55,6 +65,10 @@ function buildUamPath(scenario: UamScenarioId) {
     : '/prototypes/user-access-management'
 }
 
+function buildTrainingPath(pathname: string, scenario: TrainingScenarioId) {
+  return trainingPath(parseTrainingRoute(pathname), scenario)
+}
+
 export function PrototypeRouter() {
   const [location, setLocation] = useState<LocationState>(readLocation)
   const [theme, setTheme] = usePersistedTheme('light')
@@ -73,10 +87,12 @@ export function PrototypeRouter() {
   const params = new URLSearchParams(location.search)
   const accessScenario = parseAccessRequestScenario(params.get('scenario'))
   const uamScenario = parseUamScenario(params.get('scenario'))
+  const trainingScenario = parseTrainingScenario(params.get('scenario'))
 
   const isHome = location.pathname === '/' || location.pathname === ''
   const isAccessRequest = location.pathname === '/prototypes/access-request'
   const isUam = location.pathname === '/prototypes/user-access-management'
+  const isTraining = isTrainingPath(location.pathname)
 
   if (isHome) {
     return (
@@ -125,6 +141,16 @@ export function PrototypeRouter() {
           onScenarioChange={(next) => go(buildUamPath(next))}
           onBack={() => go('/')}
           onRetryError={() => go(buildUamPath('default'), { replace: true })}
+        />
+      ) : isTraining ? (
+        <OnlineTrainingPage
+          pathname={location.pathname}
+          scenario={trainingScenario}
+          onScenarioChange={(next) =>
+            go(buildTrainingPath(location.pathname, next))
+          }
+          onNavigate={(path) => go(path)}
+          onBack={() => go('/')}
         />
       ) : (
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-8">

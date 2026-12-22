@@ -30,3 +30,6 @@ storybook-static
 # TypeScript
 *.tsbuildinfo
 debug-storybook.log
+
+# Local verification screenshots
+screenshots/

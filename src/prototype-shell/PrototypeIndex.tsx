@@ -269,7 +269,9 @@ export function PrototypeIndex({ onOpen, theme, onThemeChange }: PrototypeIndexP
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-lg font-semibold text-foreground">{prototype.name}</h3>
-                    <Badge variant="verified">{prototype.status}</Badge>
+                    <Badge variant={prototype.status === 'Validated' ? 'verified' : 'secondary'}>
+                      {prototype.status}
+                    </Badge>
                   </div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
                     {prototype.description}

@@ -45,7 +45,7 @@ export const experimentOutcomes = [
 export type ShowcasePrototype = {
   id: string
   name: string
-  status: 'Validated'
+  status: 'Validated' | 'In progress'
   description: string
   /** One-line evidence of DS learning from the experiment */
   evidence: string
@@ -87,6 +87,25 @@ export const showcasePrototypes: ShowcasePrototype[] = [
       'Pagination',
     ],
     route: '/prototypes/user-access-management',
+    cta: 'Open prototype',
+  },
+  {
+    id: 'online-training',
+    name: 'Online Training Platform',
+    status: 'In progress',
+    description:
+      'A learner workflow for browsing courses, watching captioned lessons, and completing a timed quiz.',
+    evidence:
+      'Draft prototype for Vision and Hearing accessibility: contrast, text resize, captions, transcripts, audio description, and visual alerts.',
+    metadata: ['Learning workflow', 'WCAG Perceivable draft'],
+    capabilities: [
+      'Catalog filters',
+      'Lesson player',
+      'Captions',
+      'Timed quiz',
+      'Accessibility controls',
+    ],
+    route: '/prototypes/online-training',
     cta: 'Open prototype',
   },
 ]

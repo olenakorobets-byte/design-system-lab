@@ -1,0 +1,85 @@
+/* Prototype-only accessibility remaps. Token JSON and generated tokens.css stay unchanged. */
+
+html.otp-text-100 {
+  font-size: 100%;
+}
+
+html.otp-text-125 {
+  font-size: 125%;
+}
+
+html.otp-text-150 {
+  font-size: 150%;
+}
+
+html.otp-text-200 {
+  font-size: 200%;
+}
+
+html.otp-high-contrast:not(.dark) {
+  --background: var(--color-white);
+  --foreground: var(--color-neutral-950);
+  --card: var(--color-white);
+  --card-foreground: var(--color-neutral-950);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-neutral-950);
+  --muted: var(--color-neutral-100);
+  --muted-foreground: var(--color-neutral-950);
+  --accent: var(--color-neutral-100);
+  --accent-foreground: var(--color-neutral-950);
+  --secondary: var(--color-neutral-100);
+  --secondary-foreground: var(--color-neutral-950);
+  --primary: var(--color-blue-700);
+  --primary-foreground: var(--color-white);
+  --border: var(--color-neutral-950);
+  --input: var(--color-neutral-950);
+  --ring: var(--color-blue-700);
+  --ring-offset: var(--color-white);
+  --custom-outline: var(--color-blue-700);
+  --custom-outline-10-dark-20: var(--color-blue-700);
+}
+
+html.dark.otp-high-contrast {
+  --background: var(--color-black);
+  --foreground: var(--color-white);
+  --card: var(--color-black);
+  --card-foreground: var(--color-white);
+  --popover: var(--color-black);
+  --popover-foreground: var(--color-white);
+  --muted: var(--color-neutral-950);
+  --muted-foreground: var(--color-white);
+  --accent: var(--color-neutral-900);
+  --accent-foreground: var(--color-white);
+  --secondary: var(--color-neutral-900);
+  --secondary-foreground: var(--color-white);
+  --primary: var(--color-white);
+  --primary-foreground: var(--color-black);
+  --border: var(--color-white);
+  --input: var(--color-white);
+  --ring: var(--color-white);
+  --ring-offset: var(--color-black);
+  --custom-outline: var(--color-white);
+  --custom-outline-10-dark-20: var(--color-white);
+}
+
+html.otp-high-contrast :focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.otp-app,
+.otp-app * {
+  min-width: 0;
+}
+
+.otp-app img,
+.otp-app svg,
+.otp-app video {
+  max-width: 100%;
+  height: auto;
+}
+
+.otp-wrap {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

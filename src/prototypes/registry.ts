@@ -26,6 +26,15 @@ export const prototypes: PrototypeMeta[] = [
     route: '/prototypes/user-access-management',
     designSystemVersion: 'v0.2.0',
   },
+  {
+    id: 'online-training',
+    name: 'Online Training Platform',
+    description:
+      'Learner catalog, lesson player, and timed quiz with Vision and Hearing accessibility controls.',
+    status: 'in-progress',
+    route: '/prototypes/online-training',
+    designSystemVersion: 'v0.2.0',
+  },
 ]
 
 export function getPrototypeById(id: string): PrototypeMeta | undefined {
